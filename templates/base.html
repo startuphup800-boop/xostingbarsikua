@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title or "Xostingbarsik" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div>
+        <h2>🔥 Xostingbarsik</h2>
+        <div class="small">Панель управления</div>
+      </div>
+      <div class="row" style="align-items:center">
+        {% if session.get("user") %}
+          <span class="badge">👤 {{ session.get("user") }}</span>
+          <a class="btn" href="{{ url_for('main') }}">Главная</a>
+          <a class="btn" href="{{ url_for('profile') }}">Профиль</a>
+          {% if session.get("user") == "BOSS" %}
+            <a class="btn" href="{{ url_for('admin') }}">Админ</a>
+          {% endif %}
+          <a class="btn btn-danger" href="{{ url_for('logout') }}">Выйти</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

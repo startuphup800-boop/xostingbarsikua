@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Админ панель</h1>
+
+  <div class="row">
+    <div style="flex:1;min-width:260px" class="card">
+      <h3>Создать аккаунт</h3>
+      <form method="post" action="{{ url_for('admin_create_user') }}">
+        <label>Логин</label><input name="login" required>
+        <label>Пароль</label><input name="password" required>
+        <div style="margin-top:10px"><button class="btn btn-ok">Создать</button></div>
+      </form>
+    </div>
+
+    <div style="flex:1;min-width:260px" class="card">
+      <h3>Выдать сервер</h3>
+      <form method="post" action="{{ url_for('admin_give_server') }}">
+        <label>Логин</label><input name="login" required>
+        <label>Тариф (GB)</label><input name="plan_gb" value="5" required>
+        <label>До (dd.mm.yyyy)</label><input name="exp_date" placeholder="20.03.2026" required>
+        <div style="margin-top:10px"><button class="btn">Выдать</button></div>
+      </form>
+    </div>
+
+    <div style="flex:1;min-width:260px" class="card">
+      <h3>Изменить баланс</h3>
+      <form method="post" action="{{ url_for('admin_add_balance') }}">
+        <label>Логин</label><input name="login" required>
+        <label>Сумма (+/-)</label><input name="amount" placeholder="100" required>
+        <div style="margin-top:10px"><button class="btn">Применить</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Тех перерыв</h3>
+    <form method="post" action="{{ url_for('admin_break') }}" class="row" style="align-items:end">
+      <input type="hidden" name="action" value="on">
+      <div style="min-width:220px">
+        <label>Минут</label><input name="minutes" value="30">
+      </div>
+      <button class="btn btn-danger" type="submit">Включить</button>
+    </form>
+    <form method="post" action="{{ url_for('admin_break') }}" style="margin-top:10px">
+      <input type="hidden" name="action" value="off">
+      <button class="btn" type="submit">Выключить</button>
+    </form>
+    <div class="small" style="margin-top:8px">Сейчас: {{ "ON" if break_enabled=="1" else "OFF" }} {% if break_until %}(до {{ break_until }}){% endif %}</div>
+  </div>
+
+  <div class="card">
+    <h3>Заявки пополнения</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Логин</th><th>Сумма</th><th>Метод</th><th>Статус</th><th></th></tr></thead>
+      <tbody>
+      {% for t in topups %}
+        <tr>
+          <td>{{ t.id }}</td><td>{{ t.login }}</td><td>{{ t.amount }}</td><td>{{ t.method }}</td><td>{{ t.status }}</td>
+          <td class="row">
+            {% if t.status == "PENDING" %}
+            <form method="post" action="{{ url_for('admin_topup_set', tid=t.id) }}">
+              <input type="hidden" name="decision" value="approve">
+              <button class="btn btn-ok">Approve</button>
+            </form>
+            <form method="post" action="{{ url_for('admin_topup_set', tid=t.id) }}">
+              <input type="hidden" name="decision" value="deny">
+              <button class="btn btn-danger">Deny</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

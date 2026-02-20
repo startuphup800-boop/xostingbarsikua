@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Профиль</h1>
+  <p><b>Логин:</b> {{ user.login }}</p>
+  <p><b>Баланс:</b> {{ "%.2f"|format(user.balance) }} {{ user.currency }}</p>
+
+  <h3 style="margin-top:18px">Валюта</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="currency">
+    <select name="currency">
+      <option value="UAH" {% if user.currency=='UAH' %}selected{% endif %}>UAH</option>
+      <option value="RUB" {% if user.currency=='RUB' %}selected{% endif %}>RUB</option>
+    </select>
+    <div style="margin-top:10px">
+      <button class="btn" type="submit">Сохранить</button>
+    </div>
+  </form>
+
+  <h3 style="margin-top:18px">Пополнить баланс</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="topup">
+    <label>Сумма</label>
+    <input name="amount" placeholder="например 500" required>
+    <label>Метод</label>
+    <select name="method">
+      <option value="STARS">STARS</option>
+      <option value="CARD">CARD</option>
+    </select>
+    <div style="margin-top:10px">
+      <button class="btn btn-ok" type="submit">Создать заявку</button>
+    </div>
+    <div class="small" style="margin-top:10px">После оплаты напишите администратору.</div>
+  </form>
+</div>
+{% endblock %}

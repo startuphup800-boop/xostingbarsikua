@@ -1,0 +1,21 @@
+
+:root{color-scheme:dark}
+body{margin:0;background:#0f1115;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.container{max-width:980px;margin:0 auto;padding:24px}
+.card{background:#171a21;border:1px solid #262b36;border-radius:14px;padding:16px;margin:14px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid #2b3240;background:#1b2130;color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn-danger{border-color:#5a2230;background:#2a141b}
+.btn-ok{border-color:#1f4d33;background:#132318}
+.small{opacity:.8;font-size:13px}
+h1,h2,h3{margin:0 0 10px 0}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid #2b3240;background:#0f1115;color:#fff}
+label{display:block;margin:10px 0 6px}
+.flash{padding:10px 12px;border-radius:10px;margin:10px 0;border:1px solid #2b3240;background:#111522}
+.flash.ok{border-color:#2b6b45}
+.flash.error{border-color:#6b2b36}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #262b36;text-align:left}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.badge{padding:4px 8px;border:1px solid #2b3240;border-radius:999px;font-size:12px;opacity:.9}

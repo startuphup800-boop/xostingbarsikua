@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Управление сервером #{{ server.id }}</h1>
+  <div class="row">
+    <span class="badge">IP: {{ server.ip }}</span>
+    <span class="badge">Тариф: {{ server.plan_gb }} GB</span>
+    <span class="badge">До: {{ server.exp_date }}</span>
+    <span class="badge">Статус: {{ "ON" if server.is_on else "OFF" }}</span>
+  </div>
+
+  <div class="nav">
+    <a class="btn" href="{{ url_for('manage_server', sid=server.id, tab='filezilla') }}">ФайлЗилла</a>
+    <a class="btn" href="{{ url_for('manage_server', sid=server.id, tab='db') }}">Тех работы БД</a>
+    <a class="btn" href="{{ url_for('manage_server', sid=server.id, tab='tech') }}">Тех работы</a>
+    <a class="btn btn-ok" href="{{ url_for('manage_server', sid=server.id, tab='pay') }}">Проплатить сервер</a>
+  </div>
+</div>
+
+{% if tab == "filezilla" %}
+  <div class="card">
+    <h2>ФайлЗилла</h2>
+    <p class="small">Данные для подключения:</p>
+    <table>
+      <tr><th>Host</th><td>{{ filezilla.host }}</td></tr>
+      <tr><th>Port</th><td>{{ filezilla.port }}</td></tr>
+      <tr><th>Login</th><td>{{ filezilla.login }}</td></tr>
+      <tr><th>Password</th><td>{{ filezilla.password }}</td></tr>
+    </table>
+    <p class="small">Пароль сейчас скрыт. Если хочешь — сделаем хранение FTP логина/пароля в базе.</p>
+  </div>
+{% elif tab == "db" %}
+  <div class="card">
+    <h2>Тех работы БД</h2>
+    <p>⚙️ Техническое обновление БД. Никаких действий не требуется! 🔥</p>
+  </div>
+{% elif tab == "tech" %}
+  <div class="card">
+    <h2>Тех работы</h2>
+    <p>⚙️ Сейчас идут технические работы. Попробуйте позже.</p>
+  </div>
+{% else %}
+  <div class="card">
+    <h2>Проплатить сервер</h2>
+    <p class="small">Валюта: <b>{{ user.currency }}</b>. Баланс: <b>{{ "%.2f"|format(user.balance) }} {{ user.currency }}</b></p>
+
+    <form method="post" action="{{ url_for('pay_server', sid=server.id) }}">
+      <label>Выберите срок</label>
+      <select name="days" required>
+        {% for p in plans %}
+          <option value="{{ p.days }}">{{ p.days }} дней ({{ "%.2f"|format(p.price) }} {{ user.currency }})</option>
+        {% endfor %}
+      </select>
+      <div style="margin-top:12px">
+        <button class="btn btn-ok" type="submit">Оплатить и списать</button>
+      </div>
+      <div class="small" style="margin-top:10px">Если баланса хватает — деньги спишутся и срок продлится.</div>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}
